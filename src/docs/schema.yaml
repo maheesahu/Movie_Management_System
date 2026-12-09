@@ -1,0 +1,104 @@
+
+components:
+
+  securitySchemes : {
+                bearerAuth : {
+                    type : "http",
+                    scheme : "bearer",
+                    bearerFormat : "JWT"
+                }
+            }
+
+  schemas:
+    movie:
+      type: object
+      required:
+        - title
+        - year
+        - description
+        - genre
+        - rating
+        - image
+
+      properties:
+        title:
+          type: string
+
+        year:
+          type: integer
+
+        description:
+          type: string
+
+        genre:
+          type: string
+
+        rating:
+          type: number
+          format: float
+
+        image:
+          type: string
+          format: binary
+
+    moviePatch:
+      type: object
+
+      properties:
+        title:
+          type: string
+
+        year:
+          type: integer
+
+        description:
+          type: string
+
+        genre:
+          type: string
+
+        rating:
+          type: number
+          format: float
+
+        image:
+          type: string
+          format: binary
+
+    registerUser:
+      type: object
+      required:
+        - name
+        - username
+        - email
+        - password
+        - confirmPassword
+
+      properties:
+        name:
+          type: string
+
+        username:
+          type: string
+
+        email:
+          type: string
+
+        password:
+          type: string
+
+        confirmPassword:
+          type: string
+
+    loginUser:
+      type: object
+      required:
+        - email
+        - password
+
+      properties:
+        email:
+          type: string
+
+        password:
+          type: string

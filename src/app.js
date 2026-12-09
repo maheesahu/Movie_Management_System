@@ -1,0 +1,22 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import movieRoute from "./routes/movie.route.js"
+import errorMiddleware from "./middlewares/error.middleware.js";
+import userRoute from "./routes/user.route.js"
+import swagerUI from "swagger-ui-express";
+import swaggerSpec from "./docs/swagger.js";
+
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api-docs", swagerUI.serve, swagerUI.setup(swaggerSpec));
+
+app.use("/api", movieRoute);
+
+app.use("/api/user", userRoute);
+
+app.use(errorMiddleware);
+
+export default app;
