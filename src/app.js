@@ -11,6 +11,10 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
+app.get("/", (req, res) => {
+    res.send("Backend is running successfully!");
+});
+
 app.use("/api-docs", swagerUI.serve, swagerUI.setup(swaggerSpec));
 
 app.use("/api", movieRoute);
