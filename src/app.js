@@ -5,9 +5,11 @@ import errorMiddleware from "./middlewares/error.middleware.js";
 import userRoute from "./routes/user.route.js"
 import swagerUI from "swagger-ui-express";
 import swaggerSpec from "./docs/swagger.js";
+import cors from "cors";
 
 const app = express();
 
+app.use(express.cors());
 app.use(express.json());
 app.use(cookieParser());
 
