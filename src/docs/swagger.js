@@ -31,12 +31,14 @@ const options = {
 
         servers: [
             {
-                url: `http://localhost:${port}`
+                url: "https://movie-management-system-ms8d.onrender.com",
+                description: "Render Server"
             },
             {
-                url: "https://movie-management-system-ms8d.onrender.com"
+                url: `http://localhost:${port}`,
+                description: "Local Development Server"
             }
-        ],
+],
 
         ...schemaDoc,
         ...pathDoc,
