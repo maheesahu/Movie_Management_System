@@ -32,6 +32,9 @@ const options = {
         servers: [
             {
                 url: `http://localhost:${port}`
+            },
+            {
+                url: "https://movie-management-system-ms8d.onrender.com"
             }
         ],
 
